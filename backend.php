@@ -123,7 +123,9 @@ if (isset($_POST['update'])) {
 
     // Handle file upload
     $imgAfterName = null;
-    if (isset($_FILES['img_after']) && $_FILES['img_after']['error'] === UPLOAD_ERR_OK) {
+    $allowedExt = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+    if (isset($_FILES['img_after']) && $_FILES['img_after']['error'] === UPLOAD_ERR_OK
+        && in_array(strtolower(pathinfo($_FILES['img_after']['name'], PATHINFO_EXTENSION)), $allowedExt, true)) {
         $uploadDir = 'imgafter/';
         $imgAfterName = basename($_FILES['img_after']['name']); // This stores only the file name
         $uploadFile = $uploadDir . $imgAfterName; // Full path to move the file
